@@ -15,43 +15,41 @@ const html = `<!DOCTYPE html>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Biryani Blues — Delhi NCR Outlet Satisfaction Audit</title>
-  <link rel="icon" href="https://restaurants.biryaniblues.com/files/outlet/fav_icon/93115/Fav_icon_png.png" />
+  <link rel="icon" href="assets/biryani-blues-logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
   <style>
     :root {
-      /* Biryani Blues Signature Palette: Royal Indigo + Crimson Red + Saffron Gold */
-      --bg: #0b0f26;
-      --bg-deep: #080b1d;
-      --surface: #131838;
-      --surface-2: #1a214a;
-      --surface-hover: #212a5c;
-      --border: #283268;
-      --border-soft: #1e2652;
-      --border-gold: rgba(244, 185, 66, 0.28);
+      /* Exact Biryani Blues Logo Palette: Deep Royal Blue (#143A6B) + Vivid Red (#D9272E) + Crisp White (#F7F9FC) */
+      --bg: #08162b;
+      --bg-deep: #061020;
+      --surface: #0e2240;
+      --surface-2: #143058;
+      --border: #1e447a;
+      --border-soft: #17345e;
 
-      --text: #f7f5ef;
-      --text-muted: #a9b4d4;
-      --text-dim: #7380a8;
+      --text: #f7f9fc;
+      --text-muted: #a6bcd8;
+      --text-dim: #6f8aaf;
 
-      --bb-navy: #212558;
-      --bb-crimson: #ca102c;
-      --bb-crimson-bright: #f43f5e;
-      --bb-crimson-soft: rgba(202, 16, 44, 0.18);
-      --bb-saffron: #f4b942;
-      --bb-saffron-soft: rgba(244, 185, 66, 0.15);
-      --bb-cobalt: #60a5fa;
-      --bb-cobalt-soft: rgba(96, 165, 250, 0.15);
+      --bb-blue: #143a6b;
+      --bb-blue-mid: #1d5499;
+      --bb-blue-bright: #4da3ff;
+      --bb-blue-soft: rgba(77, 163, 255, 0.16);
+
+      --bb-red: #d9272e;
+      --bb-red-bright: #f2444b;
+      --bb-red-soft: rgba(217, 39, 46, 0.18);
+
       --ok: #22c55e;
       --ok-soft: rgba(34, 197, 94, 0.14);
 
       --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      --serif: 'Playfair Display', Georgia, serif;
       --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-      --shadow-card: 0 10px 30px rgba(4, 7, 22, 0.38);
+      --shadow-card: 0 10px 28px rgba(3, 10, 22, 0.42);
     }
 
     * { box-sizing: border-box; }
@@ -59,9 +57,8 @@ const html = `<!DOCTYPE html>
       margin: 0;
       padding: 0;
       background:
-        radial-gradient(900px 420px at 12% -5%, rgba(202, 16, 44, 0.16), transparent 60%),
-        radial-gradient(760px 380px at 88% 0%, rgba(244, 185, 66, 0.11), transparent 58%),
-        radial-gradient(1200px 700px at 50% 100%, rgba(33, 37, 88, 0.45), transparent 70%),
+        radial-gradient(880px 420px at 8% -4%, rgba(217, 39, 46, 0.15), transparent 60%),
+        radial-gradient(860px 440px at 92% 0%, rgba(29, 84, 153, 0.32), transparent 62%),
         var(--bg);
       background-attachment: fixed;
       color: var(--text);
@@ -71,14 +68,14 @@ const html = `<!DOCTYPE html>
       -webkit-font-smoothing: antialiased;
     }
 
-    a { color: var(--bb-saffron); text-decoration: none; transition: color 0.15s; }
-    a:hover { color: #fde08d; text-decoration: underline; }
+    a { color: var(--bb-blue-bright); text-decoration: none; transition: color 0.15s; }
+    a:hover { color: #93c5fd; text-decoration: underline; }
 
-    /* Top royal accent ribbon */
+    /* Top brand ribbon in exact logo colors */
     .brand-ribbon {
       height: 4px;
       width: 100%;
-      background: linear-gradient(90deg, var(--bb-crimson) 0%, var(--bb-saffron) 50%, #3b82f6 100%);
+      background: linear-gradient(90deg, var(--bb-red) 0%, var(--bb-red) 32%, var(--bb-blue-mid) 32%, var(--bb-blue-bright) 100%);
     }
 
     .container {
@@ -103,46 +100,38 @@ const html = `<!DOCTYPE html>
       gap: 16px;
     }
     .brand-logo-wrap {
-      width: 54px;
-      height: 54px;
-      border-radius: 14px;
-      background: linear-gradient(145deg, #ffffff 0%, #f3efe4 100%);
-      border: 2px solid rgba(244, 185, 66, 0.65);
-      box-shadow: 0 6px 20px rgba(202, 16, 44, 0.25);
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: #f6f7f9;
+      border: 2.5px solid var(--bb-red);
+      box-shadow: 0 0 0 3px rgba(20, 58, 107, 0.85), 0 8px 22px rgba(0, 0, 0, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 5px;
+      padding: 3px;
       flex-shrink: 0;
       overflow: hidden;
     }
     .brand-logo-wrap img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
-    }
-    .brand-logo-fallback {
-      display: none;
-      font-family: var(--serif);
-      font-weight: 700;
-      font-size: 20px;
-      color: var(--bb-navy);
-      letter-spacing: -0.02em;
+      object-fit: cover;
+      border-radius: 50%;
     }
     .brand-eyebrow {
       font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.12em;
-      color: var(--bb-saffron);
+      color: var(--bb-red-bright);
       margin-bottom: 2px;
     }
     .brand-title {
       margin: 0;
-      font-family: var(--serif);
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
       color: var(--text);
       line-height: 1.15;
     }
@@ -157,12 +146,12 @@ const html = `<!DOCTYPE html>
       gap: 8px;
       padding: 7px 14px;
       border-radius: 999px;
-      background: rgba(19, 24, 56, 0.85);
-      border: 1px solid var(--border-gold);
-      color: #fde68a;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
       font-size: 12px;
       font-weight: 600;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
     }
     .source-dot {
       width: 7px;
@@ -181,9 +170,9 @@ const html = `<!DOCTYPE html>
     }
     .kpi-card {
       position: relative;
-      background: linear-gradient(180deg, rgba(26, 33, 74, 0.72) 0%, rgba(19, 24, 56, 0.96) 100%);
+      background: linear-gradient(180deg, rgba(20, 48, 88, 0.78) 0%, rgba(14, 34, 64, 0.96) 100%);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 13px;
       padding: 18px 20px;
       box-shadow: var(--shadow-card);
       overflow: hidden;
@@ -195,23 +184,21 @@ const html = `<!DOCTYPE html>
       left: 0;
       right: 0;
       height: 3px;
-      background: var(--bb-saffron);
-      opacity: 0.9;
+      background: var(--bb-blue-bright);
     }
-    .kpi-card.kpi-crimson::before { background: var(--bb-crimson); }
-    .kpi-card.kpi-cobalt::before { background: var(--bb-cobalt); }
-    .kpi-card.kpi-indigo::before { background: linear-gradient(90deg, var(--bb-saffron), var(--bb-crimson)); }
+    .kpi-card.kpi-red::before { background: var(--bb-red); }
+    .kpi-card.kpi-white::before { background: #e2e8f0; }
 
     .kpi-label {
       font-size: 11.5px;
       text-transform: uppercase;
       letter-spacing: 0.07em;
       color: var(--text-muted);
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 8px;
     }
     .kpi-value {
-      font-size: 28px;
+      font-size: 27px;
       font-weight: 700;
       letter-spacing: -0.02em;
       font-family: var(--mono);
@@ -243,7 +230,7 @@ const html = `<!DOCTYPE html>
       gap: 6px;
       background: var(--bg-deep);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 11px;
       padding: 5px;
       overflow-x: auto;
       max-width: 100%;
@@ -255,7 +242,7 @@ const html = `<!DOCTYPE html>
       color: var(--text-muted);
       font-family: var(--sans);
       font-size: 13.5px;
-      font-weight: 600;
+      font-weight: 700;
       padding: 9px 18px;
       cursor: pointer;
       white-space: nowrap;
@@ -263,13 +250,13 @@ const html = `<!DOCTYPE html>
     }
     .tab-btn:hover {
       color: var(--text);
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.05);
     }
     .tab-btn.active {
       color: #fff;
-      background: linear-gradient(135deg, var(--bb-crimson) 0%, #9f0c22 100%);
-      border-color: rgba(244, 185, 66, 0.35);
-      box-shadow: 0 4px 14px rgba(202, 16, 44, 0.35);
+      background: var(--bb-red);
+      border-color: rgba(255, 255, 255, 0.18);
+      box-shadow: 0 4px 14px rgba(217, 39, 46, 0.4);
     }
     .tab-hint {
       font-size: 12px;
@@ -282,24 +269,20 @@ const html = `<!DOCTYPE html>
 
     /* Finding banner */
     .finding-banner {
-      position: relative;
-      background: linear-gradient(135deg, rgba(202, 16, 44, 0.2) 0%, rgba(26, 33, 74, 0.94) 55%, rgba(244, 185, 66, 0.12) 100%);
-      border: 1px solid rgba(202, 16, 44, 0.5);
-      border-left: 4px solid var(--bb-crimson);
-      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(217, 39, 46, 0.2) 0%, rgba(20, 48, 88, 0.94) 60%, rgba(14, 34, 64, 0.98) 100%);
+      border: 1px solid rgba(217, 39, 46, 0.52);
+      border-left: 4px solid var(--bb-red);
+      border-radius: 13px;
       padding: 20px 24px;
       margin-bottom: 22px;
       box-shadow: var(--shadow-card);
     }
     .finding-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      color: var(--bb-saffron);
+      color: #ff8a8f;
       margin-bottom: 8px;
     }
     .finding-text {
@@ -317,9 +300,9 @@ const html = `<!DOCTYPE html>
       gap: 18px;
     }
     .card {
-      background: linear-gradient(180deg, rgba(22, 28, 66, 0.92) 0%, rgba(17, 22, 52, 0.98) 100%);
+      background: linear-gradient(180deg, rgba(17, 40, 74, 0.94) 0%, rgba(12, 30, 58, 0.98) 100%);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 13px;
       padding: 22px;
       margin-bottom: 18px;
       box-shadow: var(--shadow-card);
@@ -359,28 +342,28 @@ const html = `<!DOCTYPE html>
       margin-bottom: 22px;
     }
     .flagged-card {
-      background: linear-gradient(165deg, rgba(202, 16, 44, 0.14) 0%, rgba(19, 24, 56, 0.96) 52%);
-      border: 1px solid rgba(202, 16, 44, 0.42);
-      border-radius: 13px;
+      background: linear-gradient(165deg, rgba(217, 39, 46, 0.16) 0%, rgba(14, 34, 64, 0.96) 52%);
+      border: 1px solid rgba(217, 39, 46, 0.48);
+      border-radius: 12px;
       padding: 15px 16px;
       display: flex;
       flex-direction: column;
       gap: 9px;
-      box-shadow: 0 8px 22px rgba(4, 7, 22, 0.34);
+      box-shadow: 0 8px 22px rgba(3, 10, 22, 0.34);
       transition: transform 0.16s ease, border-color 0.16s ease;
     }
     .flagged-card:hover {
       transform: translateY(-2px);
-      border-color: rgba(244, 185, 66, 0.6);
+      border-color: var(--bb-red-bright);
     }
     .flagged-rank {
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 0.06em;
-      color: var(--bb-saffron);
+      color: #ff8a8f;
     }
     .flagged-name {
       font-size: 14.5px;
@@ -398,13 +381,13 @@ const html = `<!DOCTYPE html>
       grid-template-columns: 1fr 1fr;
       gap: 8px;
       padding-top: 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
       font-size: 12px;
     }
     .metric-mini-label { color: var(--text-dim); font-size: 11px; }
     .metric-mini-val { font-family: var(--mono); font-weight: 600; color: var(--text); margin-top: 2px; }
-    .val-danger { color: #ff6b81; }
-    .val-warn { color: var(--bb-saffron); }
+    .val-danger { color: #ff6b72; }
+    .val-warn { color: #93c5fd; }
     .val-ok { color: #4ade80; }
 
     /* Pills */
@@ -416,9 +399,8 @@ const html = `<!DOCTYPE html>
       font-weight: 600;
       white-space: nowrap;
     }
-    .pill-danger { background: var(--bb-crimson-soft); color: #fda4af; border: 1px solid rgba(202, 16, 44, 0.45); }
-    .pill-warn { background: var(--bb-saffron-soft); color: #fde68a; border: 1px solid rgba(244, 185, 66, 0.4); }
-    .pill-accent { background: var(--bb-cobalt-soft); color: #bfdbfe; border: 1px solid rgba(96, 165, 250, 0.35); }
+    .pill-danger { background: var(--bb-red-soft); color: #ffb3b6; border: 1px solid rgba(217, 39, 46, 0.5); }
+    .pill-blue { background: var(--bb-blue-soft); color: #bfdbfe; border: 1px solid rgba(77, 163, 255, 0.4); }
     .pill-muted { background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border); }
 
     /* Table controls */
@@ -440,7 +422,7 @@ const html = `<!DOCTYPE html>
       outline: none;
       transition: border-color 0.15s;
     }
-    .input:focus, .select:focus { border-color: var(--bb-saffron); }
+    .input:focus, .select:focus { border-color: var(--bb-blue-bright); }
     .input { min-width: 260px; }
     .toggle-btn {
       background: var(--surface);
@@ -450,16 +432,16 @@ const html = `<!DOCTYPE html>
       padding: 9px 14px;
       font-family: var(--sans);
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       transition: all 0.15s;
     }
-    .toggle-btn:hover { border-color: rgba(202, 16, 44, 0.5); color: var(--text); }
+    .toggle-btn:hover { border-color: var(--bb-red); color: var(--text); }
     .toggle-btn.active {
-      background: var(--bb-crimson);
-      border-color: rgba(244, 185, 66, 0.45);
+      background: var(--bb-red);
+      border-color: rgba(255, 255, 255, 0.2);
       color: #fff;
-      box-shadow: 0 4px 12px rgba(202, 16, 44, 0.35);
+      box-shadow: 0 4px 12px rgba(217, 39, 46, 0.35);
     }
     .table-count {
       margin-left: auto;
@@ -472,7 +454,7 @@ const html = `<!DOCTYPE html>
     .table-wrap {
       overflow-x: auto;
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 13px;
       background: var(--surface);
       box-shadow: var(--shadow-card);
     }
@@ -487,8 +469,8 @@ const html = `<!DOCTYPE html>
       border-bottom: 1px solid var(--border-soft);
     }
     th {
-      background: #101533;
-      color: var(--bb-saffron);
+      background: #0a1a33;
+      color: var(--bb-blue-bright);
       font-weight: 700;
       font-size: 11.5px;
       text-transform: uppercase;
@@ -497,13 +479,13 @@ const html = `<!DOCTYPE html>
       user-select: none;
       white-space: nowrap;
     }
-    th:hover { color: #fde68a; }
-    th.sort-asc::after { content: ' ▲'; font-size: 9px; color: #fff; }
-    th.sort-desc::after { content: ' ▼'; font-size: 9px; color: #fff; }
+    th:hover { color: #fff; }
+    th.sort-asc::after { content: ' ▲'; font-size: 9px; color: var(--bb-red-bright); }
+    th.sort-desc::after { content: ' ▼'; font-size: 9px; color: var(--bb-red-bright); }
     tbody tr { transition: background 0.12s; }
-    tbody tr:hover { background: rgba(244, 185, 66, 0.05); }
-    tbody tr.row-flagged { background: rgba(202, 16, 44, 0.1); }
-    tbody tr.row-flagged:hover { background: rgba(202, 16, 44, 0.17); }
+    tbody tr:hover { background: rgba(77, 163, 255, 0.07); }
+    tbody tr.row-flagged { background: rgba(217, 39, 46, 0.11); }
+    tbody tr.row-flagged:hover { background: rgba(217, 39, 46, 0.18); }
     .num { font-family: var(--mono); text-align: right; white-space: nowrap; }
     th.num { text-align: right; }
 
@@ -523,7 +505,7 @@ const html = `<!DOCTYPE html>
     .mini-bar-fill {
       height: 100%;
       border-radius: 999px;
-      background: linear-gradient(90deg, var(--bb-saffron), var(--bb-crimson));
+      background: linear-gradient(90deg, var(--bb-red), #ff6b72);
     }
 
     /* Heatmap */
@@ -562,9 +544,9 @@ const html = `<!DOCTYPE html>
 
     /* Evidence Cards */
     .evidence-outlet {
-      background: linear-gradient(180deg, rgba(22, 28, 66, 0.94) 0%, rgba(16, 21, 51, 0.98) 100%);
+      background: linear-gradient(180deg, rgba(17, 40, 74, 0.94) 0%, rgba(12, 30, 58, 0.98) 100%);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 13px;
       padding: 22px;
       margin-bottom: 20px;
       box-shadow: var(--shadow-card);
@@ -591,9 +573,9 @@ const html = `<!DOCTYPE html>
       gap: 14px;
     }
     .quote-card {
-      background: rgba(11, 15, 38, 0.72);
+      background: rgba(8, 22, 43, 0.78);
       border: 1px solid var(--border);
-      border-left: 3px solid var(--bb-crimson);
+      border-left: 3.5px solid var(--bb-red);
       border-radius: 10px;
       padding: 14px 16px;
       display: flex;
@@ -608,7 +590,7 @@ const html = `<!DOCTYPE html>
       color: var(--text-muted);
       font-family: var(--mono);
     }
-    .quote-stars { color: var(--bb-saffron); font-weight: 600; letter-spacing: 0.04em; }
+    .quote-stars { color: var(--bb-red-bright); font-weight: 700; letter-spacing: 0.04em; }
     .quote-text {
       margin: 0;
       font-size: 13.2px;
@@ -621,7 +603,7 @@ const html = `<!DOCTYPE html>
     .footnote {
       margin-top: 32px;
       padding: 18px 20px;
-      background: rgba(11, 15, 38, 0.65);
+      background: rgba(6, 16, 32, 0.72);
       border: 1px solid var(--border-soft);
       border-radius: 12px;
       font-size: 12px;
@@ -630,8 +612,8 @@ const html = `<!DOCTYPE html>
     }
     .footnote strong { color: var(--text-muted); }
     .footnote code {
-      color: var(--bb-saffron);
-      background: rgba(244, 185, 66, 0.1);
+      color: var(--bb-blue-bright);
+      background: rgba(77, 163, 255, 0.12);
       padding: 1px 5px;
       border-radius: 4px;
       font-family: var(--mono);
@@ -657,12 +639,7 @@ const html = `<!DOCTYPE html>
     <header class="topbar">
       <div class="brand-lockup">
         <div class="brand-logo-wrap">
-          <img
-            src="https://restaurants.biryaniblues.com/files/outlet/logo/93115/logo_1_png.webp"
-            alt="Biryani Blues"
-            onerror="this.style.display='none';this.nextElementSibling.style.display='block';"
-          />
-          <span class="brand-logo-fallback">BB</span>
+          <img src="assets/biryani-blues-logo.jpg" alt="Biryani Blues" />
         </div>
         <div>
           <div class="brand-eyebrow">Customer Experience Audit · Delhi NCR</div>
@@ -679,17 +656,17 @@ const html = `<!DOCTYPE html>
         <div class="kpi-value" id="kpi-brand-rating">—</div>
         <div class="kpi-sub" id="kpi-brand-sub">—</div>
       </div>
-      <div class="kpi-card kpi-cobalt">
+      <div class="kpi-card kpi-white">
         <div class="kpi-label">NCR Outlets Audited</div>
         <div class="kpi-value" id="kpi-outlets">—</div>
         <div class="kpi-sub" id="kpi-outlets-sub">—</div>
       </div>
-      <div class="kpi-card kpi-crimson">
+      <div class="kpi-card kpi-red">
         <div class="kpi-label">Reviews Analysed (12 Months)</div>
         <div class="kpi-value" id="kpi-reviews">—</div>
         <div class="kpi-sub" id="kpi-reviews-sub">—</div>
       </div>
-      <div class="kpi-card kpi-indigo">
+      <div class="kpi-card">
         <div class="kpi-label">Date Range</div>
         <div class="kpi-value" style="font-size: 19px;" id="kpi-dates">—</div>
         <div class="kpi-sub" id="kpi-dates-sub">—</div>
@@ -827,8 +804,8 @@ const html = `<!DOCTYPE html>
       { key: 'packaging_leak', label: 'Packaging leak' }
     ];
 
-    // Biryani Blues harmonized series palette (Crimson, Saffron, Coral, Sky Cobalt, Lavender)
-    const FLAG_COLORS = ['#ef233c', '#f4b942', '#fb7185', '#60a5fa', '#c084fc'];
+    // Harmonized red / blue / ice-white series for the 5 flagged lines
+    const FLAG_COLORS = ['#d9272e', '#ff757b', '#4da3ff', '#93c5fd', '#f8fafc'];
 
     function fmtNum(v, digits = 2, suffix = '') {
       if (v === null || v === undefined || Number.isNaN(v)) return 'n/a';
@@ -916,7 +893,7 @@ const html = `<!DOCTYPE html>
 
       // Header KPIs
       document.getElementById('kpi-brand-rating').innerHTML =
-        \`<span style="color:var(--bb-saffron);">\${fmtNum(brandAllTime, 2)}★</span> <span style="font-size:13px;color:#fda4af;font-weight:500;">(\${fmtNum(brand12m, 2)}★ last 12m)</span>\`;
+        \`<span>\${fmtNum(brandAllTime, 2)}★</span> <span style="font-size:13px;color:#ff8a8f;font-weight:600;">(\${fmtNum(brand12m, 2)}★ last 12m)</span>\`;
       document.getElementById('kpi-brand-sub').textContent =
         \`Weighted across \${totalAllTimeCount.toLocaleString()} all-time Google reviews\`;
 
@@ -938,7 +915,7 @@ const html = `<!DOCTYPE html>
         .map((o) => \`<strong>\${esc(shortName(o.name))}</strong> (\${o.city}, \${fmtSlope(o.metrics.trend_slope)})\`)
         .join(', ');
       document.getElementById('headline-finding').innerHTML =
-        \`Biryani Blues carries a healthy <strong style="color:var(--bb-saffron);">\${fmtNum(brandAllTime, 2)}★</strong> all-time Delhi NCR rating across \${outlets.length} outlets, but recent 12-month satisfaction has slipped to <strong>\${fmtNum(brand12m, 2)}★</strong>. Five outlets are actively sliding with negative monthly slopes and rising 1–2 star shares: \${flaggedListText}. Across those five sliding outlets, <strong style="color:#fda4af;">\${esc(topFlaggedTheme.label.toLowerCase())}</strong> is the #1 complaint theme at <strong>\${topFlaggedTheme.flgShare.toFixed(1)}%</strong> of low-star reviews (vs \${topFlaggedTheme.ncrShare.toFixed(1)}% NCR-wide, where \${esc(topNcrTheme.label.toLowerCase())} leads at \${topNcrTheme.ncrShare.toFixed(1)}%).\`;
+        \`Biryani Blues carries a healthy <strong style="color:#93c5fd;">\${fmtNum(brandAllTime, 2)}★</strong> all-time Delhi NCR rating across \${outlets.length} outlets, but recent 12-month satisfaction has slipped to <strong>\${fmtNum(brand12m, 2)}★</strong>. Five outlets are actively sliding with negative monthly slopes and rising 1–2 star shares: \${flaggedListText}. Across those five sliding outlets, <strong style="color:#ff8a8f;">\${esc(topFlaggedTheme.label.toLowerCase())}</strong> is the #1 complaint theme at <strong>\${topFlaggedTheme.flgShare.toFixed(1)}%</strong> of low-star reviews (vs \${topFlaggedTheme.ncrShare.toFixed(1)}% NCR-wide, where \${esc(topNcrTheme.label.toLowerCase())} leads at \${topNcrTheme.ncrShare.toFixed(1)}%).\`;
 
       // Flagged 5 cards
       const flaggedEl = document.getElementById('flagged-cards');
@@ -965,7 +942,7 @@ const html = `<!DOCTYPE html>
               </div>
             </div>
             <div style="font-size:11.5px;color:var(--text-muted);">
-              Top issue: <strong style="color:var(--bb-saffron);">\${esc(m.top_theme_label || 'n/a')}</strong>
+              Top issue: <strong style="color:#fff;">\${esc(m.top_theme_label || 'n/a')}</strong>
             </div>
           </div>
         \`;
@@ -978,8 +955,8 @@ const html = `<!DOCTYPE html>
     }
 
     function renderOverviewCharts(outlets, flagged, brandAllTime, brand12m) {
-      Chart.defaults.color = '#a9b4d4';
-      Chart.defaults.borderColor = '#1e2652';
+      Chart.defaults.color = '#a6bcd8';
+      Chart.defaults.borderColor = '#17345e';
       Chart.defaults.font.family = "'Plus Jakarta Sans', sans-serif";
 
       const with12m = outlets
@@ -1018,7 +995,7 @@ const html = `<!DOCTYPE html>
             const tx = el.x + off.dx;
             const ty = el.y + off.dy;
 
-            ctx.strokeStyle = 'rgba(244, 185, 66, 0.55)';
+            ctx.strokeStyle = 'rgba(242, 68, 75, 0.7)';
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(el.x, el.y);
@@ -1030,11 +1007,11 @@ const html = `<!DOCTYPE html>
             const textW = ctx.measureText(label).width;
             const padX = 6;
             const boxX = alignRight ? tx - textW - padX : tx - padX;
-            ctx.fillStyle = 'rgba(13, 18, 44, 0.94)';
+            ctx.fillStyle = 'rgba(8, 22, 43, 0.94)';
             ctx.fillRect(boxX, ty - 14, textW + padX * 2, 18);
-            ctx.strokeStyle = 'rgba(202, 16, 44, 0.75)';
+            ctx.strokeStyle = '#d9272e';
             ctx.strokeRect(boxX, ty - 14, textW + padX * 2, 18);
-            ctx.fillStyle = '#fde68a';
+            ctx.fillStyle = '#ffffff';
             ctx.fillText(label, tx, ty - 1);
           });
           ctx.restore();
@@ -1048,16 +1025,16 @@ const html = `<!DOCTYPE html>
             {
               label: 'Other NCR outlets',
               data: normalPts,
-              backgroundColor: 'rgba(96, 165, 250, 0.72)',
-              borderColor: 'rgba(147, 197, 253, 0.95)',
+              backgroundColor: 'rgba(77, 163, 255, 0.75)',
+              borderColor: '#93c5fd',
               pointRadius: 5,
               pointHoverRadius: 7.5
             },
             {
               label: 'Flagged 5 sliding outlets',
               data: flaggedPts,
-              backgroundColor: '#ca102c',
-              borderColor: '#f4b942',
+              backgroundColor: '#d9272e',
+              borderColor: '#ffffff',
               borderWidth: 2,
               pointRadius: 8,
               pointHoverRadius: 10
@@ -1074,21 +1051,21 @@ const html = `<!DOCTYPE html>
               min: 0,
               max: with12m.length + 2,
               ticks: { stepSize: 10 },
-              grid: { color: 'rgba(255,255,255,0.04)' }
+              grid: { color: 'rgba(255,255,255,0.05)' }
             },
             y: {
               title: { display: true, text: '12-Month Average Rating (Stars)' },
               min: 2.0,
               max: 5.2,
               ticks: { stepSize: 0.5 },
-              grid: { color: 'rgba(255,255,255,0.06)' }
+              grid: { color: 'rgba(255,255,255,0.07)' }
             }
           },
           plugins: {
             legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8 } },
             tooltip: {
-              backgroundColor: '#101533',
-              borderColor: '#f4b942',
+              backgroundColor: '#08162b',
+              borderColor: '#4da3ff',
               borderWidth: 1,
               padding: 10,
               callbacks: {
@@ -1110,15 +1087,15 @@ const html = `<!DOCTYPE html>
                   type: 'line',
                   yMin: brandAllTime,
                   yMax: brandAllTime,
-                  borderColor: '#f4b942',
+                  borderColor: '#ffffff',
                   borderWidth: 2,
                   borderDash: [6, 4],
                   label: {
                     display: true,
                     content: \`Brand All-Time: \${fmtNum(brandAllTime, 2)}★\`,
                     position: 'start',
-                    backgroundColor: 'rgba(244, 185, 66, 0.2)',
-                    color: '#fde68a',
+                    backgroundColor: 'rgba(20, 58, 107, 0.92)',
+                    color: '#ffffff',
                     font: { size: 11, weight: '700' }
                   }
                 },
@@ -1126,15 +1103,15 @@ const html = `<!DOCTYPE html>
                   type: 'line',
                   yMin: brand12m,
                   yMax: brand12m,
-                  borderColor: '#fb7185',
+                  borderColor: '#f2444b',
                   borderWidth: 1.5,
                   borderDash: [3, 3],
                   label: {
                     display: true,
                     content: \`NCR 12m Avg: \${fmtNum(brand12m, 2)}★\`,
                     position: 'end',
-                    backgroundColor: 'rgba(202, 16, 44, 0.28)',
-                    color: '#fecdd3',
+                    backgroundColor: 'rgba(217, 39, 46, 0.32)',
+                    color: '#ffb3b6',
                     font: { size: 11, weight: '600' }
                   }
                 }
@@ -1164,25 +1141,25 @@ const html = `<!DOCTYPE html>
           responsive: true,
           maintainAspectRatio: false,
           scales: {
-            x: { grid: { color: 'rgba(255,255,255,0.04)' } },
+            x: { grid: { color: 'rgba(255,255,255,0.05)' } },
             y: {
               min: 1.0,
               max: 5.2,
               ticks: { stepSize: 1 },
               title: { display: true, text: 'Monthly Average Rating' },
-              grid: { color: 'rgba(255,255,255,0.06)' }
+              grid: { color: 'rgba(255,255,255,0.07)' }
             }
           },
           plugins: {
             legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, font: { size: 11 } } },
-            tooltip: { backgroundColor: '#101533', borderColor: '#f4b942', borderWidth: 1 },
+            tooltip: { backgroundColor: '#08162b', borderColor: '#4da3ff', borderWidth: 1 },
             annotation: {
               annotations: {
                 brandLine: {
                   type: 'line',
                   yMin: brandAllTime,
                   yMax: brandAllTime,
-                  borderColor: 'rgba(244, 185, 66, 0.78)',
+                  borderColor: 'rgba(255, 255, 255, 0.72)',
                   borderWidth: 1.6,
                   borderDash: [5, 4]
                 }
@@ -1266,7 +1243,7 @@ const html = `<!DOCTYPE html>
                 <a href="\${esc(o.google_maps_url || o.store_locator_url)}" target="_blank" rel="noopener" style="font-weight:600;color:var(--text);">\${esc(shortName(o.name))}</a>\${flagTag}
               </td>
               <td style="color:var(--text-muted);">\${esc(o.locality)}, \${esc(o.city)}</td>
-              <td class="num" style="font-weight:700;color:var(--bb-saffron);">\${m.avg_rating_12m != null ? m.avg_rating_12m.toFixed(2) + '★' : 'n/a'}</td>
+              <td class="num" style="font-weight:700;color:#fff;">\${m.avg_rating_12m != null ? m.avg_rating_12m.toFixed(2) + '★' : 'n/a'}</td>
               <td class="num" style="color:var(--text-muted);">\${o.all_time_rating != null ? o.all_time_rating.toFixed(1) + '★' : 'n/a'}</td>
               <td class="num">\${m.review_count_12m ?? 0} <span style="color:var(--text-dim);">/ \${o.total_review_count != null ? o.total_review_count.toLocaleString() : 'n/a'}</span></td>
               <td class="num">\${lowHtml}</td>
@@ -1312,16 +1289,16 @@ const html = `<!DOCTYPE html>
             {
               label: '5 Flagged Sliding Outlets (% of 1–2★ reviews)',
               data: sorted.map((t) => Number(t.flgShare.toFixed(1))),
-              backgroundColor: 'rgba(202, 16, 44, 0.88)',
-              borderColor: '#f4b942',
+              backgroundColor: 'rgba(217, 39, 46, 0.9)',
+              borderColor: '#ff8a8f',
               borderWidth: 1,
               borderRadius: 6
             },
             {
               label: 'All Delhi NCR Outlets (% of 1–2★ reviews)',
               data: sorted.map((t) => Number(t.ncrShare.toFixed(1))),
-              backgroundColor: 'rgba(244, 185, 66, 0.55)',
-              borderColor: 'rgba(244, 185, 66, 0.9)',
+              backgroundColor: 'rgba(77, 163, 255, 0.65)',
+              borderColor: '#93c5fd',
               borderWidth: 1,
               borderRadius: 6
             }
@@ -1343,8 +1320,8 @@ const html = `<!DOCTYPE html>
           plugins: {
             legend: { position: 'top' },
             tooltip: {
-              backgroundColor: '#101533',
-              borderColor: '#f4b942',
+              backgroundColor: '#08162b',
+              borderColor: '#4da3ff',
               borderWidth: 1,
               callbacks: {
                 label(ctx) {
@@ -1374,9 +1351,9 @@ const html = `<!DOCTYPE html>
           const share = m.theme_shares?.[t.key];
           const cnt = m.theme_counts?.[t.key] || 0;
           if (share == null) return '<td style="color:var(--text-dim)">n/a</td>';
-          const alpha = share === 0 ? 0 : Math.min(0.88, 0.16 + (share / 100) * 0.78);
-          const bg = share === 0 ? 'transparent' : \`rgba(202, 16, 44, \${alpha.toFixed(2)})\`;
-          const color = share === 0 ? '#505c87' : share >= 35 ? '#fff' : '#fde68a';
+          const alpha = share === 0 ? 0 : Math.min(0.9, 0.18 + (share / 100) * 0.78);
+          const bg = share === 0 ? 'transparent' : \`rgba(217, 39, 46, \${alpha.toFixed(2)})\`;
+          const color = share === 0 ? '#4e6b92' : share >= 30 ? '#ffffff' : '#ffd1d3';
           return \`<td style="background:\${bg};color:\${color};" title="\${esc(shortName(o.name))} — \${esc(t.label)}: \${cnt} of \${m.low_star_count_12m} low-star reviews (\${share}%)">\${share > 0 ? Math.round(share) + '%' : '0%'}</td>\`;
         }).join('');
         const flagBadge = m.flagged ? \` <span class="pill pill-danger">#\${m.deterioration_rank}</span>\` : '';
@@ -1419,14 +1396,14 @@ const html = `<!DOCTYPE html>
           <div class="evidence-outlet">
             <div class="evidence-header">
               <div>
-                <h2 class="card-title" style="font-size:18px;font-family:var(--serif);">
-                  <span style="color:var(--bb-saffron);">#\${idx + 1}</span> \${esc(o.name)} <span style="color:var(--text-muted);font-family:var(--sans);font-size:14px;font-weight:400;">(\${esc(o.city)})</span>
+                <h2 class="card-title" style="font-size:17.5px;">
+                  <span style="color:var(--bb-red-bright);">#\${idx + 1}</span> \${esc(o.name)} <span style="color:var(--text-muted);font-size:14px;font-weight:400;">(\${esc(o.city)})</span>
                 </h2>
                 <p class="card-desc">\${esc(o.full_address)} · <a href="\${esc(o.google_maps_url)}" target="_blank" rel="noopener">Open on Google Maps ↗</a></p>
               </div>
               <div class="evidence-stats">
                 <span class="pill pill-muted">All-time: \${fmtNum(o.all_time_rating, 1)}★</span>
-                <span class="pill pill-warn">12m: \${fmtNum(m.avg_rating_12m, 2)}★</span>
+                <span class="pill pill-blue">12m: \${fmtNum(m.avg_rating_12m, 2)}★</span>
                 <span class="pill pill-danger">Trend: \${fmtSlope(m.trend_slope)}</span>
                 <span class="pill pill-danger">1–2★ share: \${fmtNum(m.low_star_share_12m, 1, '%')}</span>
               </div>
@@ -1444,4 +1421,4 @@ const html = `<!DOCTYPE html>
 `;
 
 fs.writeFileSync(path.join(ROOT, 'index.html'), html);
-console.log(`Wrote themed index.html (${(html.length / 1024).toFixed(1)} KB)`);
+console.log(`Wrote logo-matched index.html (${(html.length / 1024).toFixed(1)} KB)`);
